@@ -47,7 +47,7 @@ st.subheader("Life evaluation over time")
 trend = subset.groupby("Year", as_index=False).agg(mean_life_evaluation=(TARGET, "mean"), countries=("Country name", "nunique"))
 fig_trend = px.line(trend, x="Year", y="mean_life_evaluation", markers=True,
                     hover_data=["countries"], labels={"mean_life_evaluation": "Mean life evaluation", "Year": "Year"})
-st.plotly_chart(fig_trend, use_container_width=True)
+st.plotly_chart(fig_trend, width="stretch")
 
 st.subheader("Country comparison")
 countries = sorted(subset["Country name"].dropna().unique())
@@ -55,20 +55,23 @@ selected = st.multiselect("Select countries", countries, default=countries[:min(
 if selected:
     country_data = subset[subset["Country name"].isin(selected)]
     fig_country = px.line(country_data, x="Year", y=TARGET, color="Country name", markers=True)
-    st.plotly_chart(fig_country, use_container_width=True)
+    st.plotly_chart(fig_country, width="stretch")
 
 available_predictors = [column for column in PREDICTORS if column in subset.columns]
 if available_predictors:
     st.subheader("Pearson correlations with life evaluation")
     corr = correlation_table(subset, predictors=available_predictors)
     corr_display = corr.rename(columns={"factor": "Factor", "n": "N", "pearson_r": "Pearson r", "p_value": "p-value"})
-    st.dataframe(corr_display, use_container_width=True, hide_index=True)
+    corr_display["p-value"] = corr["p_value"].map(
+        lambda value: "<0.001" if value < 0.001 else f"{value:.3f}"
+    )
+    st.dataframe(corr_display, width="stretch", hide_index=True)
     fig_corr = px.bar(corr.sort_values("pearson_r"), x="pearson_r", y="factor", orientation="h",
                       labels={"pearson_r": "Pearson r", "factor": "Factor"})
-    st.plotly_chart(fig_corr, use_container_width=True)
+    st.plotly_chart(fig_corr, width="stretch")
 
 with st.expander("Dataset coverage and interpretation"):
     st.write(f"Worksheet: {SHEET_NAME}")
     st.write("The six explanatory variables have incomplete historical coverage in this worksheet. Correlations use pairwise complete observations for the selected years.")
     st.write("This dashboard is descriptive. Country-year observations are repeated measurements and should not be interpreted as independent causal evidence.")
-    st.dataframe(subset.head(20), use_container_width=True)
+    st.dataframe(subset.head(20), width="stretch")
