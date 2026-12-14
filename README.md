@@ -7,7 +7,7 @@
 ![Python](https://img.shields.io/badge/Python-3.11-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![Pandas](https://img.shields.io/badge/Pandas-EDA-150458?style=for-the-badge&logo=pandas&logoColor=white)
 ![Streamlit](https://img.shields.io/badge/Streamlit-Dashboard-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)
-![Project](https://img.shields.io/badge/Project-v1.2_candidate-7B2CBF?style=for-the-badge)
+![Project](https://img.shields.io/badge/Project-v1.3_review-7B2CBF?style=for-the-badge)
 ![Focus](https://img.shields.io/badge/Focus-Data_Analysis-5A189A?style=for-the-badge)
 
 ### La felicidad también se mide por lo que no podemos observar
@@ -81,7 +81,7 @@ En las 1.013 observaciones completas de 157 países para 2019–2025, las correl
 
 Estas correlaciones son descriptivas. Las pruebas convencionales por observación pueden verse afectadas por la repetición de países en distintos años; se interpretan como resultados exploratorios.
 
-**Nota sobre el dashboard:** las correlaciones interactivas se calculan con observaciones completas por pares para cada factor. Por eso el tamaño muestral puede variar entre variables y no tiene por qué coincidir con las 1.013 observaciones completas utilizadas en el resumen anterior.
+**Nota metodológica del dashboard (v1.3 en revisión):** las correlaciones interactivas se calculan entre medias nacionales del periodo seleccionado, con una observación por país y tamaños muestrales por pares. Se muestran como asociaciones descriptivas y sin p-valores; no sustituyen un modelo inferencial con errores agrupados por país. Los resultados históricos de la tabla anterior pertenecen al análisis base del notebook y no son directamente intercambiables con esta vista.
 
 ### Regresión lineal múltiple
 
@@ -103,7 +103,7 @@ El modelo se estimó sobre las medias nacionales de **133 países con siete obse
 | Percepciones de corrupción | 0,1129 | 0,0148 |
 | Generosidad | 0,0096 | 0,8318 |
 
-Los coeficientes representan asociaciones parciales estandarizadas, no efectos causales. La interpretación de la variable de percepciones de corrupción depende de su codificación en el dataset.
+Los coeficientes representan asociaciones parciales estandarizadas, no efectos causales. La variable de percepciones de corrupción mide la percepción de que la corrupción está extendida en el gobierno o las empresas; un valor mayor indica mayor percepción de corrupción. El coeficiente positivo obtenido en este modelo no debe interpretarse como mayor confianza ni como evidencia causal.
 
 ### Diagnóstico y robustez
 
@@ -118,7 +118,13 @@ Los coeficientes representan asociaciones parciales estandarizadas, no efectos c
 
 ### Evolución de la evaluación media de vida
 
+El dashboard añade una banda de referencia calculada a partir de las medias de los límites inferior y superior publicados para cada país. No es un intervalo de confianza de la media global.
+
 ![Evolución de la evaluación media de vida](reports/figures/evolucion_felicidad.png)
+
+### Ranking anual de evaluación de vida
+
+El dashboard incorpora un ranking seleccionable por año, con la evaluación nacional publicada y sus límites inferior y superior.
 
 ### Apoyo social según nivel de felicidad
 
@@ -256,7 +262,8 @@ Para iniciarlo, sigue las instrucciones de ejecución local anteriores. El dashb
 - Los residuos presentan desviaciones respecto a la normalidad, especialmente en las colas.
 - HC3 aborda la heterocedasticidad, pero no corrige variables omitidas, sesgos de selección ni causalidad.
 - Los niveles bajo, medio y alto son una clasificación definida por el equipo.
-- La codificación de percepciones de corrupción debe considerarse antes de interpretar el signo de su coeficiente.
+- Un valor más alto en `Perceptions of corruption` indica mayor percepción de corrupción, no mayor confianza. El coeficiente positivo del modelo propio requiere cautela y no debe leerse causalmente.
+- Las bandas agregadas de los gráficos son referencias construidas a partir de límites nacionales publicados; no son intervalos de confianza de medias agregadas.
 
 ---
 
