@@ -7,7 +7,7 @@
 ![Python](https://img.shields.io/badge/Python-3.11-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![Pandas](https://img.shields.io/badge/Pandas-EDA-150458?style=for-the-badge&logo=pandas&logoColor=white)
 ![Streamlit](https://img.shields.io/badge/Streamlit-Dashboard-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)
-![Project](https://img.shields.io/badge/Project-v1.2_candidate-7B2CBF?style=for-the-badge)
+![Project](https://img.shields.io/badge/Project-v1.3_review-7B2CBF?style=for-the-badge)
 
 ### Happiness is also measured by what we cannot observe
 
@@ -63,7 +63,7 @@ Across 1,013 complete observations from 157 countries in 2019–2025, correlatio
 
 These are descriptive correlations. Repeated observations from the same country mean that conventional observation-level tests require careful interpretation.
 
-**Dashboard note:** interactive correlations use pairwise-complete observations for each factor. Sample sizes can therefore differ across variables and need not match the 1,013 complete observations in the summary above.
+**Dashboard methodology note (v1.3 under review):** interactive correlations are calculated across country-level means for the selected period, with one observation per country and pairwise sample sizes. They are presented as descriptive associations without p-values and do not replace an inferential model with country-clustered standard errors. The historical results above belong to the baseline notebook analysis and are not directly interchangeable with this dashboard view.
 
 ### Multiple linear regression
 
@@ -85,7 +85,7 @@ The model uses country means for **133 countries with seven complete yearly obse
 | Perceptions of corruption | 0.1129 | 0.0148 |
 | Generosity | 0.0096 | 0.8318 |
 
-These coefficients represent standardized partial associations, not causal effects. Interpretation of the corruption variable depends on the dataset's coding.
+These coefficients represent standardized partial associations, not causal effects. The corruption-perception variable measures whether respondents perceive corruption as widespread in government or business; higher values indicate greater perceived corruption. The positive coefficient in this project model must not be interpreted as greater trust or as causal evidence.
 
 ### Diagnostics and robustness
 
@@ -95,6 +95,10 @@ These coefficients represent standardized partial associations, not causal effec
 - Residuals depart from normality, particularly in the tails. HC3 addresses heteroskedasticity but does not resolve every specification limitation.
 
 ## Visualizations
+
+The dashboard adds a reference band built from the mean of the lower and upper limits published for each country. It is not a confidence interval for the global mean.
+
+The dashboard also includes a selectable annual country ranking with each country's published life evaluation and lower/upper limits.
 
 ![Life evaluation over time](reports/figures/evolucion_felicidad.png)
 
@@ -199,7 +203,8 @@ Follow the local setup instructions above to launch it. If the official workbook
 - Residuals show deviations from normality, especially in the tails.
 - HC3 standard errors do not correct omitted-variable bias, selection bias, or establish causality.
 - Low, medium, and high categories are project-defined classifications.
-- The coding of perceptions of corruption should be checked before interpreting its coefficient sign.
+- Higher values in `Perceptions of corruption` indicate greater perceived corruption, not greater trust. The positive coefficient in the project's own model requires caution and must not be read causally.
+- Aggregated chart bands are references built from published country-level limits; they are not confidence intervals for aggregated means.
 
 ---
 
