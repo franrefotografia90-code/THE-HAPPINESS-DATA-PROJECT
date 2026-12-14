@@ -102,7 +102,13 @@ ranking_year = st.selectbox(
 ranking = subset.loc[subset["Year"].eq(ranking_year)].copy()
 ranking = ranking.dropna(subset=[TARGET]).sort_values(TARGET, ascending=False)
 if not ranking.empty:
-    top_n = st.slider("Países que mostrar", min_value=5, max_value=min(30, len(ranking)), value=min(15, len(ranking)))
+    max_top_n = min(30, len(ranking))
+    top_n = st.slider(
+        "Países que mostrar",
+        min_value=1,
+        max_value=max_top_n,
+        value=min(15, max_top_n),
+    )
     ranking_view = ranking.head(top_n).sort_values(TARGET, ascending=True)
     fig_ranking = px.bar(
         ranking_view,
@@ -110,11 +116,11 @@ if not ranking.empty:
         y="Country name",
         orientation="h",
         error_x=(
-            ranking_view["Upper whisker"] - ranking_view[TARGET]
+            (ranking_view["Upper whisker"] - ranking_view[TARGET]).clip(lower=0)
             if "Upper whisker" in ranking_view else None
         ),
         error_x_minus=(
-            ranking_view[TARGET] - ranking_view["Lower whisker"]
+            (ranking_view[TARGET] - ranking_view["Lower whisker"]).clip(lower=0)
             if "Lower whisker" in ranking_view else None
         ),
         hover_data=["Rank"] if "Rank" in ranking_view else None,
