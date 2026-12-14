@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="112" viewBox="0 0 1200 112" role="img">
+<title>03 — RESULTADOS DESTACADOS</title>
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#210b3c"/><stop offset=".72" stop-color="#542080"/><stop offset="1" stop-color="#7b2cbf"/></linearGradient></defs>
+<rect width="1200" height="112" rx="14" fill="url(#g)"/>
+<rect x="0" y="0" width="9" height="112" rx="4" fill="#d8a4ff"/>
+<text x="34" y="48" fill="#d8a4ff" font-family="Arial,sans-serif" font-size="18" font-weight="700" letter-spacing="3">03</text>
+<text x="92" y="48" fill="#fff" font-family="Arial,sans-serif" font-size="27" font-weight="700" letter-spacing="1">RESULTADOS DESTACADOS</text>
+<text x="92" y="79" fill="#eadcf6" font-family="Arial,sans-serif" font-size="16">Correlaciones y regresión</text>
+<path d="M1080 27h70M1100 42h50M1120 57h30" stroke="#e9c9ff" stroke-opacity=".55" stroke-width="3" stroke-linecap="round"/>
+</svg>

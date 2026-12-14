@@ -1,38 +1,114 @@
-# THE HAPPINESS DATA PROJECT
+<div align="center">
+
+<img src="assets/readme/six-seven-banner.svg" alt="Six Seven Analytics — The Happiness Data Project" width="100%">
+
+<br>
+
+![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Pandas](https://img.shields.io/badge/Pandas-EDA-150458?style=for-the-badge&logo=pandas&logoColor=white)
+![Colab](https://img.shields.io/badge/Google_Colab-Notebook-F9AB00?style=for-the-badge&logo=googlecolab&logoColor=white)
+![Status](https://img.shields.io/badge/Project-v1.1-7B2CBF?style=for-the-badge)
+![Focus](https://img.shields.io/badge/Focus-Data_Analysis-5A189A?style=for-the-badge)
 
 ### La felicidad también se mide por lo que no podemos observar
 
-**Proyecto de análisis exploratorio de datos | World Happiness Report 2026**  
-**Equipo:** Six Seven Analytics  
-**Lema:** *Keep calm and trust the data.*
+**Keep calm and trust the data.**
+
+[Notebook](notebooks/THE_HAPPINESS_DATA_PROJECT_01_exploracion.ipynb) · [Informe PDF](reports/The_Happiness_Data_Project_Six_Seven_Analytics.pdf) · [Dataset oficial](https://files.worldhappiness.report/WHR26_Data_Figure_2.1.xlsx)
+
+</div>
 
 ---
 
+<img src="assets/readme/section-project.svg" alt="01 — El proyecto" width="100%">
+
 ## Sobre el proyecto
 
-Este proyecto analiza la evolución de la evaluación de vida en distintos países y explora su relación descriptiva con seis factores explicativos del *World Happiness Report 2026*: PIB per cápita, apoyo social, esperanza de vida saludable, libertad, generosidad y percepción de la corrupción.
+**THE HAPPINESS DATA PROJECT** es un proyecto de análisis exploratorio y estadístico basado en el *World Happiness Report 2026*. Estudia la evolución de la evaluación de vida de distintos países y su relación con seis factores explicativos:
 
-La investigación presta especial atención a la disponibilidad desigual de información. Los datos ausentes no son un detalle menor: condicionan qué comparaciones podemos realizar y hasta dónde podemos interpretar los resultados.
+- PIB per cápita.
+- Apoyo social.
+- Esperanza de vida saludable.
+- Libertad para tomar decisiones.
+- Generosidad.
+- Percepciones de corrupción.
+
+La investigación incorpora una cuestión metodológica central: **la disponibilidad desigual de datos condiciona las preguntas que podemos responder**. Los factores explicativos no tienen cobertura en esta hoja entre 2011 y 2018; el análisis conjunto se concentra, por ello, en el periodo 2019–2025.
 
 ## Pregunta de investigación
 
-**¿Qué podemos conocer sobre la evolución de la evaluación de vida y su relación con los factores explicativos, teniendo en cuenta las limitaciones de disponibilidad de datos?**
+> ¿Qué podemos conocer sobre la evolución de la evaluación de vida y su relación con los factores explicativos, teniendo en cuenta las limitaciones de disponibilidad de datos?
+
+<img src="assets/readme/section-dataset.svg" alt="02 — Dataset y alcance" width="100%">
 
 ## Dataset y fuente
 
-- **Fuente:** World Happiness Report 2026.
-- **Archivo:** `WHR26_Data_Figure_2.1.xlsx`.
-- **Hoja:** `Data for Figure 2.1 (2011–2025)`.
-- **Datos analizados:** 2.116 registros, 13 variables y 168 países, con 14 años disponibles entre 2011 y 2025. El año 2013 no aparece en esta hoja.
-- **Descarga oficial:** [WHR26_Data_Figure_2.1.xlsx](https://files.worldhappiness.report/WHR26_Data_Figure_2.1.xlsx).
+| Elemento | Descripción |
+|---|---|
+| Fuente | World Happiness Report 2026 |
+| Archivo | `WHR26_Data_Figure_2.1.xlsx` |
+| Hoja | `Data for Figure 2.1 (2011–2025)` |
+| Registros | 2.116 |
+| Variables | 13 |
+| Países | 168 |
+| Años disponibles | 14 |
+| Año ausente | 2013 |
 
-El archivo original no se incluye en el repositorio: el notebook lo descarga desde la fuente oficial durante la ejecución.
+El archivo original no se almacena en el repositorio. El notebook lo descarga desde la [fuente oficial](https://files.worldhappiness.report/WHR26_Data_Figure_2.1.xlsx).
 
-## Principales resultados
+<img src="assets/readme/section-findings.svg" alt="03 — Resultados destacados" width="100%">
 
-1. La evaluación media de vida pasa de **5,392 en 2011** a **5,650 en 2025**, con fluctuaciones intermedias y distinto número de países observados cada año.
-2. El grupo clasificado con nivel alto de felicidad presenta un apoyo social medio de **1,373**, frente a **0,781** en el grupo de nivel bajo. Se trata de una asociación descriptiva, no de una relación causal.
-3. La cobertura de los seis factores explicativos es desigual: no hay datos para esos factores entre 2011 y 2018 en esta hoja; la cobertura mejora notablemente desde 2019.
+## Resultados destacados — versión 1.1
+
+### Evolución de la evaluación de vida
+
+La media de evaluación de vida de los países disponibles pasa de **5,392 en 2011** a **5,650 en 2025**. La evolución presenta fluctuaciones intermedias y el número de países observados cambia según el año.
+
+### Correlaciones de Pearson
+
+En las 1.013 observaciones completas de 157 países para 2019–2025, las correlaciones con la evaluación de vida son:
+
+| Factor | Correlación (r) |
+|---|---:|
+| Apoyo social | **0,705** |
+| PIB per cápita | **0,681** |
+| Esperanza de vida saludable | **0,660** |
+| Libertad | **0,491** |
+| Percepciones de corrupción | **0,427** |
+| Generosidad | **0,033** |
+
+Estas correlaciones son descriptivas. Las pruebas convencionales por observación pueden verse afectadas por la repetición de países en distintos años; se interpretan como resultados exploratorios.
+
+### Regresión lineal múltiple
+
+El modelo se estimó sobre las medias nacionales de **133 países con siete observaciones completas** en 2019–2025.
+
+| Indicador | Resultado |
+|---|---:|
+| R² | **0,8174** |
+| R² ajustado | **0,8087** |
+| Países incluidos | **133** |
+| Errores estándar | **Robustos HC3** |
+
+| Factor | Coeficiente estandarizado | p (HC3) |
+|---|---:|---:|
+| Apoyo social | **0,4050** | < 0,001 |
+| Libertad | **0,2418** | < 0,001 |
+| Esperanza de vida saludable | **0,2104** | 0,0415 |
+| PIB per cápita | 0,1434 | 0,1244 |
+| Percepciones de corrupción | 0,1129 | 0,0148 |
+| Generosidad | 0,0096 | 0,8318 |
+
+Los coeficientes representan asociaciones parciales estandarizadas, no efectos causales. La interpretación de la variable de percepciones de corrupción depende de su codificación en el dataset.
+
+### Diagnóstico y robustez
+
+- VIF máximo: **4,648**; no se detecta multicolinealidad severa con el umbral orientativo de 5.
+- Se compararon correlaciones entre países y dentro de cada país.
+- Se comprobó la estabilidad de las correlaciones entre muestras de 157 y 133 países.
+- Los residuos muestran desviaciones de normalidad, especialmente en las colas. HC3 aporta robustez frente a heterocedasticidad, pero no resuelve todas las limitaciones de especificación.
+
+<img src="assets/readme/section-visuals.svg" alt="04 — Visualizaciones" width="100%">
 
 ## Visualizaciones
 
@@ -42,29 +118,48 @@ El archivo original no se incluye en el repositorio: el notebook lo descarga des
 
 ### Apoyo social según nivel de felicidad
 
-![Apoyo social por nivel](reports/figures/apoyo_social_niveles.png)
+![Apoyo social por nivel de felicidad](reports/figures/apoyo_social_niveles.png)
 
 ### Cobertura de los factores explicativos
 
 ![Cobertura de datos](reports/figures/cobertura_datos.png)
 
+### Matriz de correlaciones
+
+![Matriz de correlaciones de Pearson](reports/figures/matriz_correlaciones.png)
+
+<img src="assets/readme/section-method.svg" alt="05 — Metodología" width="100%">
+
 ## Metodología
 
-El trabajo sigue un flujo de análisis exploratorio:
+El proyecto sigue un flujo de análisis reproducible:
 
-1. Reconocimiento de la estructura, variables y cobertura temporal.
-2. Exploración estadística y análisis de valores ausentes.
-3. Auditoría de duplicados, tipos de datos y valores extremos mediante el rango intercuartílico (IQR).
-4. Filtrado, agrupación y creación de una variable categórica de nivel de felicidad.
-5. Visualización con Matplotlib y Seaborn.
-6. Interpretación de resultados, conclusiones y limitaciones.
+1. Reconocimiento del dataset y de su estructura.
+2. Exploración estadística y estudio de la cobertura temporal.
+3. Auditoría de valores ausentes, duplicados, tipos y valores atípicos mediante IQR.
+4. Filtrado, agrupación y creación de la variable `Nivel_felicidad`.
+5. Análisis de correlaciones de Pearson y corrección de Holm.
+6. Comparación de asociaciones entre países y dentro de cada país.
+7. Regresión lineal múltiple sobre medias nacionales, diagnóstico VIF, residuos y errores robustos HC3.
+8. Visualización, interpretación y documentación de limitaciones.
 
-Las decisiones de limpieza se documentan en el notebook. Los valores extremos se conservan cuando no existe evidencia suficiente para considerarlos errores; tampoco se imputan automáticamente los valores ausentes.
+**Tecnologías:** Python, Pandas, NumPy, Matplotlib, Seaborn, SciPy, Statsmodels y Scikit-learn.
+
+<img src="assets/readme/section-structure.svg" alt="06 — Estructura del repositorio" width="100%">
 
 ## Estructura del repositorio
 
 ```text
 THE-HAPPINESS-DATA-PROJECT/
+├── assets/
+│   └── readme/
+│       ├── six-seven-banner.svg
+│       ├── section-project.svg
+│       ├── section-dataset.svg
+│       ├── section-findings.svg
+│       ├── section-visuals.svg
+│       ├── section-method.svg
+│       └── section-structure.svg
 ├── notebooks/
 │   └── THE_HAPPINESS_DATA_PROJECT_01_exploracion.ipynb
 ├── reports/
@@ -74,43 +169,58 @@ THE-HAPPINESS-DATA-PROJECT/
 │   └── figures/
 │       ├── evolucion_felicidad.png
 │       ├── apoyo_social_niveles.png
-│       └── cobertura_datos.png
+│       ├── cobertura_datos.png
+│       └── matriz_correlaciones.png
 ├── .gitignore
 ├── README.md
 └── requirements.txt
 ```
 
+<img src="assets/readme/section-run.svg" alt="07 — Cómo ejecutar" width="100%">
+
 ## Cómo ejecutar el proyecto
 
-El notebook está preparado para **Google Colab** y utiliza Google Drive para almacenar los datos y resultados.
+El notebook está preparado para **Google Colab** y utiliza Google Drive como directorio de trabajo.
 
 1. Abre `notebooks/THE_HAPPINESS_DATA_PROJECT_01_exploracion.ipynb` en Google Colab.
-2. Ejecuta las celdas en orden y autoriza el acceso a Google Drive.
-3. El notebook crea la estructura de carpetas, descarga el Excel oficial y realiza el análisis.
+2. Ejecuta las celdas en orden.
+3. Autoriza el acceso a Google Drive.
+4. El notebook descarga el Excel oficial, crea las carpetas y genera los resultados y gráficos.
 
-Para un entorno Python local, instala las dependencias con:
+Para instalar las dependencias en un entorno Python:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-La conexión con Google Drive (`google.colab`) y la ruta `BASE_DIR` están pensadas para Colab y deben adaptarse para ejecutarlo localmente.
-
-## Limitaciones
-
-- Los resultados describen asociaciones y tendencias; no demuestran causalidad.
-- Los factores explicativos no tienen cobertura homogénea durante todo el periodo.
-- El número de países incluidos cambia entre años.
-- Las medias por país se calculan sobre un número variable de observaciones.
-- Los umbrales de clasificación de felicidad son una decisión analítica del proyecto.
-- La causa de los valores ausentes no queda establecida por este análisis.
+La conexión `google.colab` y la ruta `BASE_DIR` están preparadas para Colab. Para ejecutarlo localmente es necesario adaptar esos elementos.
 
 ## Documentación
 
-- [Informe principal — Six Seven Analytics](reports/The_Happiness_Data_Project_Six_Seven_Analytics.pdf)
-- [Informe técnico completo](reports/informe_tecnico.pdf)
+- **[Informe principal — Six Seven Analytics (v1.1)](reports/The_Happiness_Data_Project_Six_Seven_Analytics.pdf)**
+- [Informe técnico](reports/informe_tecnico.pdf)
 - [Respuestas a la guía de equipos](reports/respuestas_guia.pdf)
+
+<img src="assets/readme/section-limitations.svg" alt="08 — Limitaciones" width="100%">
+
+## Limitaciones e interpretación responsable
+
+- La cobertura de los factores explicativos no es homogénea durante 2011–2025.
+- El análisis de correlación por observación contiene medidas repetidas por país.
+- La regresión utiliza 133 países con cobertura completa; los resultados no representan necesariamente a todos los países.
+- Los residuos presentan desviaciones respecto a la normalidad, especialmente en las colas.
+- HC3 aborda la heterocedasticidad, pero no corrige variables omitidas, sesgos de selección ni causalidad.
+- Los niveles bajo, medio y alto son una clasificación definida por el equipo.
+- La codificación de percepciones de corrupción debe considerarse antes de interpretar el signo de su coeficiente.
 
 ---
 
-**Six Seven Analytics — Keep calm and trust the data.**
+<div align="center">
+
+**SIX SEVEN ANALYTICS**
+
+*No somos seis personas trabajando por separado, somos un equipo construyendo siete veces más posibilidades.*
+
+**Keep calm and trust the data.**
+
+</div>
