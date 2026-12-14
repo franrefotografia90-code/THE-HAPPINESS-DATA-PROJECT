@@ -3,7 +3,13 @@ import pandas as pd
 import pytest
 
 from src.data import clean_dataset
-from src.modeling import PREDICTORS, TARGET, correlation_table, fit_country_mean_ols
+from src.modeling import (
+    PREDICTORS,
+    TARGET,
+    correlation_table,
+    country_mean_correlation_table,
+    fit_country_mean_ols,
+)
 
 
 def test_clean_dataset_preserves_rows_and_trims_country_names():
@@ -25,6 +31,36 @@ def test_correlation_table_returns_pairwise_sample_size():
     result = correlation_table(frame, predictors=[PREDICTORS[1]])
     assert result.loc[0, "n"] == 3
     assert result.loc[0, "pearson_r"] == pytest.approx(1.0)
+
+
+def test_country_mean_correlations_use_one_row_per_country():
+    rows = []
+    for index, country in enumerate(["A", "B", "C", "D"]):
+        for year in range(2019, 2022):
+            rows.append({
+                "Country name": country,
+                "Year": year,
+                TARGET: index + year / 1000,
+                PREDICTORS[1]: index * 2 + year / 1000,
+            })
+    result = country_mean_correlation_table(
+        pd.DataFrame(rows), predictors=[PREDICTORS[1]],
+        start_year=2019, end_year=2021,
+    )
+    assert result.loc[0, "n_countries"] == 4
+    assert result.loc[0, "pearson_r"] == pytest.approx(1.0)
+    assert "p_value" not in result.columns
+
+
+def test_country_mean_correlations_handle_constant_columns():
+    frame = pd.DataFrame({
+        "Country name": ["A", "B", "C"],
+        "Year": [2025, 2025, 2025],
+        TARGET: [3, 3, 3],
+        PREDICTORS[1]: [1, 2, 3],
+    })
+    result = country_mean_correlation_table(frame, predictors=[PREDICTORS[1]])
+    assert np.isnan(result.loc[0, "pearson_r"])
 
 
 def make_regression_frame(n_countries=12):
