@@ -47,6 +47,51 @@ def correlation_table(data: pd.DataFrame, target: str = TARGET,
     return pd.DataFrame(rows)
 
 
+def country_mean_correlation_table(
+    data: pd.DataFrame,
+    target: str = TARGET,
+    predictors: Sequence[str] = PREDICTORS,
+    country_col: str = "Country name",
+    start_year: int = 2019,
+    end_year: int = 2025,
+) -> pd.DataFrame:
+    """Describe cross-country Pearson correlations using one mean per country.
+
+    Each factor uses pairwise-complete country means, so N may differ by factor.
+    P-values are intentionally omitted: this table is an exploratory descriptive
+    view, not a country-clustered inferential model.
+    """
+    if start_year > end_year:
+        raise ValueError("start_year must be less than or equal to end_year")
+    required = [country_col, "Year", target, *predictors]
+    missing = [column for column in required if column not in data.columns]
+    if missing:
+        raise ValueError(f"Missing required columns: {missing}")
+
+    frame = data[required].copy()
+    frame["Year"] = pd.to_numeric(frame["Year"], errors="coerce")
+    frame = frame.loc[frame["Year"].between(start_year, end_year)]
+    frame = frame.dropna(subset=[country_col])
+    numeric = [target, *predictors]
+    for column in numeric:
+        frame[column] = pd.to_numeric(frame[column], errors="coerce")
+
+    means = frame.groupby(country_col, as_index=False)[numeric].mean()
+    rows = []
+    for predictor in predictors:
+        pair = means[[target, predictor]].dropna()
+        if len(pair) < 3 or pair[target].nunique() < 2 or pair[predictor].nunique() < 2:
+            r = float("nan")
+        else:
+            r = float(pair[target].corr(pair[predictor], method="pearson"))
+        rows.append({
+            "factor": predictor,
+            "n_countries": len(pair),
+            "pearson_r": r,
+        })
+    return pd.DataFrame(rows)
+
+
 def fit_country_mean_ols(data: pd.DataFrame, target: str = TARGET,
                          predictors: Sequence[str] = PREDICTORS,
                          country_col: str = "Country name",
