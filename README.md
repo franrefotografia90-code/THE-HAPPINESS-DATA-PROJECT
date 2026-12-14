@@ -224,3 +224,12 @@ La conexión `google.colab` y la ruta `BASE_DIR` están preparadas para Colab. P
 **Keep calm and trust the data.**
 
 </div>
+
+
+## English documentation
+
+A complete English version of this project overview is available in **[README_EN.md](README_EN.md)**.
+
+## Interactive dashboard and local development
+
+The project now includes a Streamlit dashboard and reusable analysis modules. See [local execution without Google Drive](notebooks/README_LOCAL.md), create the environment with `environment.yml`, and launch the dashboard with `streamlit run app/streamlit_app.py`.
