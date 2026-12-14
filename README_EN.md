@@ -2,16 +2,18 @@
 
 <img src="assets/readme/six-seven-banner.svg" alt="Six Seven Analytics — The Happiness Data Project" width="100%">
 
-![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)
+<br>
+
+![Python](https://img.shields.io/badge/Python-3.11-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![Pandas](https://img.shields.io/badge/Pandas-EDA-150458?style=for-the-badge&logo=pandas&logoColor=white)
 ![Streamlit](https://img.shields.io/badge/Streamlit-Dashboard-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)
-![Project](https://img.shields.io/badge/Project-v1.2-7B2CBF?style=for-the-badge)
+![Project](https://img.shields.io/badge/Project-v1.2_candidate-7B2CBF?style=for-the-badge)
 
 ### Happiness is also measured by what we cannot observe
 
 **Keep calm and trust the data.**
 
-[Exploratory notebook](notebooks/THE_HAPPINESS_DATA_PROJECT_01_exploracion.ipynb) · [Main report (PDF)](reports/The_Happiness_Data_Project_Six_Seven_Analytics.pdf) · [Dataset source](https://files.worldhappiness.report/WHR26_Data_Figure_2.1.xlsx)
+[Exploratory notebook](notebooks/THE_HAPPINESS_DATA_PROJECT_01_exploracion.ipynb) · [Main report (PDF)](reports/The_Happiness_Data_Project_Six_Seven_Analytics.pdf) · [Interactive dashboard](#interactive-dashboard) · [Official dataset](https://files.worldhappiness.report/WHR26_Data_Figure_2.1.xlsx)
 
 </div>
 
@@ -40,23 +42,54 @@ A central methodological question is the uneven availability of data. The six ex
 | Available years | 14 |
 | Missing year | 2013 |
 
-The original workbook is downloaded from the official source at runtime and is not stored in this repository.
+The original workbook is not stored in the repository. The data modules and dashboard download it from the [official source](https://files.worldhappiness.report/WHR26_Data_Figure_2.1.xlsx) when needed.
 
-## Key findings — version 1.1 analysis
+## Key findings — baseline analysis
+
+The statistical results below belong to the project's documented analysis and were reproduced in the local development environment for the v1.2 candidate branch.
 
 ### Pearson correlations
 
-Across 1,013 complete observations from 157 countries in 2019–2025, correlations with life evaluation were: social support (0.705), GDP per capita (0.681), healthy life expectancy (0.660), freedom (0.491), perceptions of corruption (0.427), and generosity (0.033).
+Across 1,013 complete observations from 157 countries in 2019–2025, correlations with life evaluation were:
+
+| Factor | Pearson correlation (r) |
+|---|---:|
+| Social support | **0.705** |
+| GDP per capita | **0.681** |
+| Healthy life expectancy | **0.660** |
+| Freedom | **0.491** |
+| Perceptions of corruption | **0.427** |
+| Generosity | **0.033** |
 
 These are descriptive correlations. Repeated observations from the same country mean that conventional observation-level tests require careful interpretation.
 
+**Dashboard note:** interactive correlations use pairwise-complete observations for each factor. Sample sizes can therefore differ across variables and need not match the 1,013 complete observations in the summary above.
+
 ### Multiple linear regression
 
-The model uses country means for 133 countries with complete coverage throughout 2019–2025. R² is 0.8174 and adjusted R² is 0.8087, with HC3 robust standard errors. Standardized coefficients were 0.4050 for social support, 0.2418 for freedom, 0.2104 for healthy life expectancy, 0.1434 for GDP per capita, 0.1129 for perceptions of corruption, and 0.0096 for generosity. These are partial associations, not causal effects. Interpretation of the corruption variable depends on the dataset's coding.
+The model uses country means for **133 countries with seven complete yearly observations** throughout 2019–2025.
+
+| Metric | Result |
+|---|---:|
+| R² | **0.8174** |
+| Adjusted R² | **0.8087** |
+| Countries included | **133** |
+| Standard errors | **HC3 robust** |
+
+| Factor | Standardized coefficient | p (HC3) |
+|---|---:|---:|
+| Social support | **0.4050** | < 0.001 |
+| Freedom | **0.2418** | < 0.001 |
+| Healthy life expectancy | **0.2104** | 0.0415 |
+| GDP per capita | 0.1434 | 0.1244 |
+| Perceptions of corruption | 0.1129 | 0.0148 |
+| Generosity | 0.0096 | 0.8318 |
+
+These coefficients represent standardized partial associations, not causal effects. Interpretation of the corruption variable depends on the dataset's coding.
 
 ### Diagnostics and robustness
 
-- Maximum VIF: 4.648.
+- Maximum VIF: **4.648**; no severe multicollinearity is indicated under the commonly used threshold of 5.
 - Correlations were compared between countries and within countries.
 - Correlation stability was checked across samples of 157 and 133 countries.
 - Residuals depart from normality, particularly in the tails. HC3 addresses heteroskedasticity but does not resolve every specification limitation.
@@ -75,53 +108,93 @@ The model uses country means for 133 countries with complete coverage throughout
 
 The workflow includes dataset inspection, coverage analysis, missing-value and duplicate auditing, IQR-based outlier review, filtering and aggregation, Pearson correlation analysis with Holm correction, between-country and within-country comparisons, multiple linear regression on country means, VIF and residual diagnostics, HC3 robust standard errors, visualization, and documentation of limitations.
 
-The reusable implementation is in `src/`. The original Colab notebook remains available for the full documented workflow.
+Reusable data and modelling functions are in `src/`; the interactive application is in `app/`, and automated tests are in `tests/`.
+
+**Technology stack:** Python 3.11, Pandas, NumPy, Matplotlib, Seaborn, SciPy, Statsmodels, Scikit-learn, Streamlit, and Plotly.
 
 ## Repository structure
 
 ```text
-assets/readme/       README graphics
-app/                 Streamlit dashboard
-src/                 Reusable data and modelling functions
-tests/               Tests for reusable modules
-notebooks/           Exploratory notebook and local-run guide
-reports/figures/     Project visualizations
-reports/              PDF reports
-environment.yml       Conda environment
-requirements.txt      Python dependencies
-README.md             Main README (Spanish)
-README_EN.md          Full English README
+THE-HAPPINESS-DATA-PROJECT/
+├── app/
+│   └── streamlit_app.py
+├── assets/readme/       README graphics and visual identity
+├── data/raw/            Local downloaded dataset (not versioned)
+├── notebooks/           Exploratory notebook and local-run guide
+├── reports/             PDF reports and figures/
+├── src/                 Reusable data and modelling modules
+├── tests/               Automated tests
+├── .gitignore
+├── environment.yml      Conda environment
+├── requirements.txt     Python dependencies
+├── README.md            Main README (Spanish)
+└── README_EN.md         English README
 ```
 
 ## Run locally (without Google Drive)
 
-### Conda
+The recommended setup uses **Conda and Python 3.11**. No Google Drive mount is required.
 
-```bash
+### 1. Create and activate the environment
+
+```powershell
 conda env create -f environment.yml
 conda activate happiness-data-project
+```
+
+### 2. Download the official dataset
+
+```powershell
 python -c "from src.data import download_dataset; print(download_dataset('data/raw/world_happiness_2026.xlsx'))"
+```
+
+The workbook is stored locally under `data/raw/` and is not committed to the repository.
+
+### 3. Launch the dashboard
+
+```powershell
 streamlit run app/streamlit_app.py
 ```
 
-### pip
+### 4. Run automated tests
 
-```bash
+```powershell
+python -m pytest -q
+```
+
+The current test suite contains seven automated tests covering data cleaning, correlations, regression completeness, year handling, and duplicate safeguards.
+
+### pip alternative
+
+```powershell
 python -m venv .venv
-# Activate the environment, then:
-pip install -r requirements.txt
-python -c "from src.data import download_dataset; print(download_dataset('data/raw/world_happiness_2026.xlsx'))"
+.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python -m pytest -q
 streamlit run app/streamlit_app.py
 ```
 
-The dashboard downloads the official Excel workbook on first run and caches it locally under `data/raw/`. No Google Drive mount or Colab-specific package is required. The original notebook is still Colab-oriented; see [the local execution guide](notebooks/README_LOCAL.md) for the local workflow.
+The original exploratory notebook remains available and is still oriented toward Google Colab. For the local workflow, see the [local execution guide](notebooks/README_LOCAL.md).
 
-Run module tests with `python -m pytest`.
+## Interactive dashboard
+
+The Streamlit dashboard provides interactive exploration of time trends, country comparisons, correlations, and data coverage.
+
+Follow the local setup instructions above to launch it. If the official workbook is not present locally, the dashboard downloads it and caches the data for the session.
+
+## Documentation
+
+- **[Main report — Six Seven Analytics](reports/The_Happiness_Data_Project_Six_Seven_Analytics.pdf)**
+- [Technical report](reports/informe_tecnico.pdf)
+- [Team guide answers](reports/respuestas_guia.pdf)
+- [Local execution guide](notebooks/README_LOCAL.md)
+- [Spanish documentation](README.md)
 
 ## Limitations and responsible interpretation
 
 - Explanatory-variable coverage is not homogeneous across 2011–2025.
 - Observation-level correlations include repeated country measurements.
+- Pairwise correlations can use different sample sizes depending on the variable.
 - The regression is restricted to 133 countries with complete coverage; results may not generalize to all countries.
 - Residuals show deviations from normality, especially in the tails.
 - HC3 standard errors do not correct omitted-variable bias, selection bias, or establish causality.
