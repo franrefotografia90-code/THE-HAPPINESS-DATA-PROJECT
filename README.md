@@ -12,7 +12,7 @@
 
 Este proyecto analiza la evolución de la evaluación de vida en distintos países y explora su relación descriptiva con seis factores explicativos del *World Happiness Report 2026*: PIB per cápita, apoyo social, esperanza de vida saludable, libertad, generosidad y percepción de la corrupción.
 
-La investigación presta especial atención a la disponibilidad desigual de información. Los datos ausentes condicionan qué comparaciones podemos realizar y hasta dónde podemos interpretar los resultados.
+La investigación presta especial atención a la disponibilidad desigual de información. Los datos ausentes no son un detalle menor: condicionan qué comparaciones podemos realizar y hasta dónde podemos interpretar los resultados.
 
 ## Pregunta de investigación
 
@@ -31,14 +31,26 @@ El archivo original no se incluye en el repositorio: el notebook lo descarga des
 ## Principales resultados
 
 1. La evaluación media de vida pasa de **5,392 en 2011** a **5,650 en 2025**, con fluctuaciones intermedias y distinto número de países observados cada año.
-2. El grupo clasificado con nivel alto de felicidad presenta un apoyo social medio de **1,373**, frente a **0,781** en el grupo de nivel bajo. Es una asociación descriptiva, no una relación causal.
+2. El grupo clasificado con nivel alto de felicidad presenta un apoyo social medio de **1,373**, frente a **0,781** en el grupo de nivel bajo. Se trata de una asociación descriptiva, no de una relación causal.
 3. La cobertura de los seis factores explicativos es desigual: no hay datos para esos factores entre 2011 y 2018 en esta hoja; la cobertura mejora notablemente desde 2019.
 
 ## Visualizaciones
 
-Las figuras se publicarán en `reports/figures/` junto con el notebook y el informe técnico cuando se incorpore el paquete completo de resultados.
+### Evolución de la evaluación media de vida
+
+![Evolución de la evaluación media de vida](reports/figures/evolucion_felicidad.png)
+
+### Apoyo social según nivel de felicidad
+
+![Apoyo social por nivel](reports/figures/apoyo_social_niveles.png)
+
+### Cobertura de los factores explicativos
+
+![Cobertura de datos](reports/figures/cobertura_datos.png)
 
 ## Metodología
+
+El trabajo sigue un flujo de análisis exploratorio:
 
 1. Reconocimiento de la estructura, variables y cobertura temporal.
 2. Exploración estadística y análisis de valores ausentes.
@@ -47,18 +59,22 @@ Las figuras se publicarán en `reports/figures/` junto con el notebook y el info
 5. Visualización con Matplotlib y Seaborn.
 6. Interpretación de resultados, conclusiones y limitaciones.
 
-Las decisiones de preparación se documentan en el notebook. Los valores extremos se conservan cuando no existe evidencia suficiente para considerarlos errores; tampoco se imputan automáticamente los valores ausentes.
+Las decisiones de limpieza se documentan en el notebook. Los valores extremos se conservan cuando no existe evidencia suficiente para considerarlos errores; tampoco se imputan automáticamente los valores ausentes.
 
-## Estructura prevista
+## Estructura del repositorio
 
 ```text
 THE-HAPPINESS-DATA-PROJECT/
 ├── notebooks/
 │   └── THE_HAPPINESS_DATA_PROJECT_01_exploracion.ipynb
 ├── reports/
+│   ├── The_Happiness_Data_Project_Six_Seven_Analytics.pdf
 │   ├── informe_tecnico.pdf
 │   ├── respuestas_guia.pdf
 │   └── figures/
+│       ├── evolucion_felicidad.png
+│       ├── apoyo_social_niveles.png
+│       └── cobertura_datos.png
 ├── .gitignore
 ├── README.md
 └── requirements.txt
@@ -66,13 +82,13 @@ THE-HAPPINESS-DATA-PROJECT/
 
 ## Cómo ejecutar el proyecto
 
-El notebook está preparado para **Google Colab** y utiliza Google Drive para almacenar datos y resultados.
+El notebook está preparado para **Google Colab** y utiliza Google Drive para almacenar los datos y resultados.
 
-1. Abre el notebook en Google Colab.
+1. Abre `notebooks/THE_HAPPINESS_DATA_PROJECT_01_exploracion.ipynb` en Google Colab.
 2. Ejecuta las celdas en orden y autoriza el acceso a Google Drive.
 3. El notebook crea la estructura de carpetas, descarga el Excel oficial y realiza el análisis.
 
-Para instalar las dependencias en un entorno Python:
+Para un entorno Python local, instala las dependencias con:
 
 ```bash
 pip install -r requirements.txt
@@ -88,6 +104,12 @@ La conexión con Google Drive (`google.colab`) y la ruta `BASE_DIR` están pensa
 - Las medias por país se calculan sobre un número variable de observaciones.
 - Los umbrales de clasificación de felicidad son una decisión analítica del proyecto.
 - La causa de los valores ausentes no queda establecida por este análisis.
+
+## Documentación
+
+- [Informe principal — Six Seven Analytics](reports/The_Happiness_Data_Project_Six_Seven_Analytics.pdf)
+- [Informe técnico completo](reports/informe_tecnico.pdf)
+- [Respuestas a la guía de equipos](reports/respuestas_guia.pdf)
 
 ---
 
